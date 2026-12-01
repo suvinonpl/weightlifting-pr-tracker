@@ -4,9 +4,9 @@ A mobile-first, offline-capable Olympic Weightlifting PR tracker PWA built for G
 
 ## Features
 
-- **24 Olympic Weightlifting & Strength Movements** organized into 6 categories:
+- **25 Olympic Weightlifting & Strength Movements** organized into 6 categories:
   - **Snatch**: Muscle Snatch, Power Snatch, Squat Snatch, Snatch Balance, Drop Snatch
-  - **Clean**: Muscle Clean, Power Clean, Squat Clean
+  - **Clean**: Muscle Clean, Power Clean, Squat Clean, Clean & Jerk
   - **Squat**: Front Squat, Back Squat, Overhead Squat
   - **Push**: Strict Press, Push Press, Push Jerk, Behind Neck Jerk, Barbell Thruster
   - **Pull**: Snatch Pull, Clean Pull, Snatch High Pull, Clean High Pull, Deadlift, Weighted Pull-Up

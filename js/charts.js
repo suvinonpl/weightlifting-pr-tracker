@@ -366,7 +366,7 @@ export function renderHeatmap({ logs, selectedDate, unit }) {
  * Multi-lift PR Progression Chart on a shared Date Axis.
  */
 export function renderMultiLiftChart({ allLogs, athleteId, selectedIds, unit }) {
-  const candidates = ['squat_snatch', 'squat_clean', 'split_jerk', 'back_squat', 'front_squat', 'overhead_squat', 'deadlift'];
+  const candidates = ['squat_snatch', 'clean_and_jerk', 'squat_clean', 'split_jerk', 'back_squat', 'front_squat', 'deadlift'];
   const activeIds = selectedIds.filter((id) => MOVEMENT_MAP[id]);
   const allPts = activeIds.flatMap((id) => getAthleteLogs(allLogs, athleteId, id).filter((l) => l.isPr));
 

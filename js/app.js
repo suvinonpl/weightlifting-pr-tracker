@@ -73,7 +73,7 @@ const state = {
   selectedLogId: null,
   selectedHeatDate: null,
   timelineFilter: 'all', // 'all' | 'pr'
-  multiSeries: ['squat_snatch', 'squat_clean', 'split_jerk', 'back_squat'],
+  multiSeries: ['squat_snatch', 'clean_and_jerk', 'squat_clean', 'back_squat'],
   // Modal state
   editingLogId: null,
   modalMode: 'session'
@@ -580,8 +580,8 @@ function renderCompareView() {
           </div>
           <div class="form-grid-3">
             <div><div class="small muted">Squat Snatch</div><strong class="tabular" style="font-size:18px;">${t1.snatchKg ? `${formatWeight(t1.snatchKg, state.unit)} ${unitSuffix(state.unit)}` : '—'}</strong></div>
-            <div><div class="small muted">Squat Clean</div><strong class="tabular" style="font-size:18px;">${t1.cleanKg ? `${formatWeight(t1.cleanKg, state.unit)} ${unitSuffix(state.unit)}` : '—'}</strong></div>
-            <div><div class="small muted">Est. Total</div><strong class="tabular" style="font-size:18px;color:#FACC15;">${t1.totalKg ? `${formatWeight(t1.totalKg, state.unit)} ${unitSuffix(state.unit)}` : '—'}</strong></div>
+            <div><div class="small muted">Clean &amp; Jerk</div><strong class="tabular" style="font-size:18px;">${t1.cjKg ? `${formatWeight(t1.cjKg, state.unit)} ${unitSuffix(state.unit)}` : '—'}</strong></div>
+            <div><div class="small muted">${t1.hasDirectCJ ? 'Olympic Total' : 'Est. Total'}</div><strong class="tabular" style="font-size:18px;color:#FACC15;">${t1.totalKg ? `${formatWeight(t1.totalKg, state.unit)} ${unitSuffix(state.unit)}` : '—'}</strong></div>
           </div>
         </div>
 
@@ -595,8 +595,8 @@ function renderCompareView() {
           </div>
           <div class="form-grid-3">
             <div><div class="small muted">Squat Snatch</div><strong class="tabular" style="font-size:18px;">${t2.snatchKg ? `${formatWeight(t2.snatchKg, state.unit)} ${unitSuffix(state.unit)}` : '—'}</strong></div>
-            <div><div class="small muted">Squat Clean</div><strong class="tabular" style="font-size:18px;">${t2.cleanKg ? `${formatWeight(t2.cleanKg, state.unit)} ${unitSuffix(state.unit)}` : '—'}</strong></div>
-            <div><div class="small muted">Est. Total</div><strong class="tabular" style="font-size:18px;color:#FACC15;">${t2.totalKg ? `${formatWeight(t2.totalKg, state.unit)} ${unitSuffix(state.unit)}` : '—'}</strong></div>
+            <div><div class="small muted">Clean &amp; Jerk</div><strong class="tabular" style="font-size:18px;">${t2.cjKg ? `${formatWeight(t2.cjKg, state.unit)} ${unitSuffix(state.unit)}` : '—'}</strong></div>
+            <div><div class="small muted">${t2.hasDirectCJ ? 'Olympic Total' : 'Est. Total'}</div><strong class="tabular" style="font-size:18px;color:#FACC15;">${t2.totalKg ? `${formatWeight(t2.totalKg, state.unit)} ${unitSuffix(state.unit)}` : '—'}</strong></div>
           </div>
         </div>
       </div>
@@ -660,8 +660,8 @@ function render() {
 
   const ath = getAthlete(state.activeAthleteId);
   const ssn = getMovementPR(state.logs, ath.id, 'squat_snatch');
+  const cj = getMovementPR(state.logs, ath.id, 'clean_and_jerk');
   const scln = getMovementPR(state.logs, ath.id, 'squat_clean');
-  const sj = getMovementPR(state.logs, ath.id, 'split_jerk');
   const bs = getMovementPR(state.logs, ath.id, 'back_squat');
   const totals = getOlympicEstTotal(state.logs, ath.id);
 
@@ -673,14 +673,14 @@ function render() {
         <div class="kpi-sub">${ssn.date ? formatDateEn(ssn.date, false) : 'Not logged'}</div>
       </div>
       <div class="kpi-card">
+        <div class="kpi-label">Clean &amp; Jerk</div>
+        <div class="kpi-value tabular" style="color:#10B981;">${cj.weightKg ? `${formatWeight(cj.weightKg, state.unit)} <span class="small muted">${unitSuffix(state.unit)}</span>` : '—'}</div>
+        <div class="kpi-sub">${cj.date ? formatDateEn(cj.date, false) : 'Not logged'}</div>
+      </div>
+      <div class="kpi-card">
         <div class="kpi-label">Squat Clean</div>
         <div class="kpi-value tabular" style="color:#4ADE80;">${scln.weightKg ? `${formatWeight(scln.weightKg, state.unit)} <span class="small muted">${unitSuffix(state.unit)}</span>` : '—'}</div>
         <div class="kpi-sub">${scln.date ? formatDateEn(scln.date, false) : 'Not logged'}</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Split Jerk</div>
-        <div class="kpi-value tabular" style="color:#FACC15;">${sj.weightKg ? `${formatWeight(sj.weightKg, state.unit)} <span class="small muted">${unitSuffix(state.unit)}</span>` : '—'}</div>
-        <div class="kpi-sub">${sj.date ? formatDateEn(sj.date, false) : 'Not logged'}</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-label">Back Squat</div>
@@ -688,9 +688,9 @@ function render() {
         <div class="kpi-sub">${bs.date ? formatDateEn(bs.date, false) : 'Not logged'}</div>
       </div>
       <div class="kpi-card kpi-gold">
-        <div class="kpi-label" style="color:#FACC15;">Est. Olympic Total</div>
+        <div class="kpi-label" style="color:#FACC15;">${totals.hasDirectCJ ? 'Olympic Total' : 'Est. Olympic Total'}</div>
         <div class="kpi-value tabular" style="color:#FACC15;">${totals.totalKg ? `${formatWeight(totals.totalKg, state.unit)} <span class="small muted">${unitSuffix(state.unit)}</span>` : '—'}</div>
-        <div class="kpi-sub">${totals.totalKg ? `${(totals.totalKg / ath.bodyweightKg).toFixed(2)}× BW · Sin ${calcSinclair(totals.totalKg, ath.bodyweightKg)}` : 'Snatch + Clean/Jerk'}</div>
+        <div class="kpi-sub">${totals.totalKg ? `${(totals.totalKg / ath.bodyweightKg).toFixed(2)}× BW · Sin ${calcSinclair(totals.totalKg, ath.bodyweightKg)}` : 'Snatch + Clean & Jerk'}</div>
       </div>
     </section>
   `;

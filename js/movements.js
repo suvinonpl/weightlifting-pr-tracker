@@ -17,10 +17,11 @@ export const MOVEMENTS = [
   { id: 'snatch_balance',   category: 'Snatch', name: 'Snatch Balance',   short: 'SNB',   color: '#FDA4AF' },
   { id: 'drop_snatch',      category: 'Snatch', name: 'Drop Snatch',      short: 'DSN',   color: '#F97316' },
 
-  // Clean (3)
+  // Clean (4)
   { id: 'muscle_clean',     category: 'Clean',  name: 'Muscle Clean',     short: 'MCLN',  color: '#86EFAC' },
   { id: 'power_clean',      category: 'Clean',  name: 'Power Clean',      short: 'PCLN',  color: '#4ADE80' },
   { id: 'squat_clean',      category: 'Clean',  name: 'Squat Clean',      short: 'SCLN',  color: '#22C55E' },
+  { id: 'clean_and_jerk',   category: 'Clean',  name: 'Clean & Jerk',     short: 'C&J',   color: '#10B981' },
 
   // Squat (3)
   { id: 'front_squat',      category: 'Squat',  name: 'Front Squat',      short: 'FS',    color: '#60A5FA' },
@@ -55,6 +56,24 @@ export const DEFAULT_ATHLETES = [
 ];
 
 export const RATIO_BENCHMARKS = [
+  {
+    id: 'snatch_cj',
+    label: 'Squat Snatch / Clean & Jerk',
+    num: 'squat_snatch',
+    den: 'clean_and_jerk',
+    min: 78,
+    max: 83,
+    hint: 'Classic Olympic balance between Snatch & Clean and Jerk'
+  },
+  {
+    id: 'cj_bs',
+    label: 'Clean & Jerk / Back Squat',
+    num: 'clean_and_jerk',
+    den: 'back_squat',
+    min: 78,
+    max: 82,
+    hint: 'Efficiency converting leg strength into Clean & Jerk'
+  },
   {
     id: 'snatch_clean',
     label: 'Squat Snatch / Squat Clean',

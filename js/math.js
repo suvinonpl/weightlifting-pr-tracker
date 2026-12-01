@@ -115,6 +115,7 @@ export function getBestPrByCategory(allLogs, athleteId, movementIds) {
 export function getOlympicEstTotal(allLogs, athleteId) {
   const bestSnatch = getMovementPR(allLogs, athleteId, 'squat_snatch').weightKg
     || getMovementPR(allLogs, athleteId, 'power_snatch').weightKg;
+  const directCJ = getMovementPR(allLogs, athleteId, 'clean_and_jerk').weightKg;
   const bestClean = getMovementPR(allLogs, athleteId, 'squat_clean').weightKg
     || getMovementPR(allLogs, athleteId, 'power_clean').weightKg;
   const bestJerk = Math.max(
@@ -122,12 +123,14 @@ export function getOlympicEstTotal(allLogs, athleteId) {
     getMovementPR(allLogs, athleteId, 'power_jerk').weightKg,
     getMovementPR(allLogs, athleteId, 'push_jerk').weightKg
   );
-  const bestCJ = bestClean && bestJerk ? Math.min(bestClean, bestJerk) : (bestClean || bestJerk);
+  const estCJ = bestClean && bestJerk ? Math.min(bestClean, bestJerk) : (bestClean || bestJerk);
+  const bestCJ = directCJ || estCJ;
   return {
     snatchKg: bestSnatch,
     cleanKg: bestClean,
     jerkKg: bestJerk,
     cjKg: bestCJ,
+    hasDirectCJ: Boolean(directCJ),
     totalKg: bestSnatch && bestCJ ? bestSnatch + bestCJ : 0
   };
 }
