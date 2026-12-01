@@ -1,0 +1,17 @@
+{
+  "name": "Platform Matrix — Weightlifting PR Tracker",
+  "short_name": "PR Matrix",
+  "description": "Olympic Weightlifting PR, Daily % Session Logger, IWF Plate Loader & Google Sheets Sync for Suvinon & Carl.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0B0E14",
+  "theme_color": "#0B0E14",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
