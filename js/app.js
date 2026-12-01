@@ -145,10 +145,12 @@ function renderHeader() {
 function renderOverviewTab(athlete) {
   const movement = MOVEMENT_MAP[state.selectedMovementId] || MOVEMENTS[0];
   const prInfo = getMovementPR(state.logs, athlete.id, movement.id);
-  const base1RmKg = state.sim1RmKg !== null ? state.sim1RmKg : (prInfo.weightKg || 60);
+  const base1RmKg = state.sim1RmKg !== null ? state.sim1RmKg : (prInfo.weightKg || (movement.noBar ? 25 : 60));
   const isSim = state.sim1RmKg !== null;
   const targetKg = base1RmKg * (state.activePct / 100);
-  const plateInfo = calculatePlates(targetKg, athlete.barKg, state.unit);
+  const plateInfo = movement.noBar
+    ? { barLabel: 'Dip Belt', loadedLabel: `+${formatWeight(targetKg, state.unit)} ${unitSuffix(state.unit)}`, plates: [] }
+    : calculatePlates(targetKg, athlete.barKg, state.unit);
   const pctButtons = [65, 70, 75, 80, 85, 90, 95, 100];
   const pctTable = [50, 60, 65, 70, 75, 80, 85, 90, 95, 100, 102.5, 105];
   const est1RmKg = calcEpley1RM(state.estInputKg, state.estInputReps);
@@ -225,7 +227,7 @@ function renderOverviewTab(athlete) {
             <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
               <span class="small" style="font-weight:800;text-transform:uppercase;letter-spacing:0.05em;color:${movement.color};">${esc(movement.category)} · ${esc(movement.name)}</span>
               ${isSim ? `<span class="pill" style="background:rgba(163,113,247,0.2);color:#C084FC;">Simulated 1RM</span>` : ''}
-              ${!prInfo.weightKg && !isSim ? `<span class="pill" style="background:rgba(250,204,21,0.16);color:#FACC15;">Preview 60 kg base — Log PR</span>` : ''}
+              ${!prInfo.weightKg && !isSim ? `<span class="pill" style="background:rgba(250,204,21,0.16);color:#FACC15;">Preview ${formatWeight(base1RmKg, state.unit)} ${unitSuffix(state.unit)} base — Log PR</span>` : ''}
             </div>
             <div class="loader-readout">
               <span id="pl-loaded" class="loader-big tabular">${plateInfo.loadedLabel}</span>
@@ -237,10 +239,11 @@ function renderOverviewTab(athlete) {
           </div>
 
           <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+            ${movement.noBar ? `<span class="pill" style="background:#0B0E14;border:1px solid #232B3B;color:#34D399;">Added Belt Weight</span>` : `
             <div class="segmented" role="group" aria-label="Barbell weight">
               <button type="button" class="${athlete.barKg === 20 ? 'active' : ''}" data-action="set-bar" data-bar="20">${state.unit === 'kg' ? '20 kg Bar' : '45 lb Bar'}</button>
               <button type="button" class="${athlete.barKg === 15 ? 'active' : ''}" data-action="set-bar" data-bar="15">${state.unit === 'kg' ? '15 kg Bar' : '35 lb Bar'}</button>
-            </div>
+            </div>`}
             <button id="pl-log-btn" type="button" class="btn btn-green" data-action="open-log" data-movement="${movement.id}" data-mode="session" data-pct="${state.activePct}">
               + Log ${state.activePct}% Today
             </button>
@@ -248,8 +251,9 @@ function renderOverviewTab(athlete) {
         </div>
 
         <div id="pl-bar-box" class="bar-box">
-          ${renderBarbellSVG(plateInfo.plates)}
-          <div class="bar-caption mono">Bar ${plateInfo.barLabel} · Load per side: <strong style="color:#F8FAFC;">${formatPlateBreakdown(plateInfo.plates, state.unit)}</strong></div>
+          ${movement.noBar
+            ? `<div class="bar-caption mono" style="padding:12px 0;">Dip Belt / Added Load: <strong style="color:#34D399;font-size:15px;">+${formatWeight(targetKg, state.unit)} ${unitSuffix(state.unit)}</strong> <span class="muted">(Bodyweight ${formatWeight(athlete.bodyweightKg, state.unit, 0)} + ${formatWeight(targetKg, state.unit)} = ${formatWeight(athlete.bodyweightKg + targetKg, state.unit)} ${unitSuffix(state.unit)} total)</span></div>`
+            : `${renderBarbellSVG(plateInfo.plates)}<div class="bar-caption mono">Bar ${plateInfo.barLabel} · Load per side: <strong style="color:#F8FAFC;">${formatPlateBreakdown(plateInfo.plates, state.unit)}</strong></div>`}
         </div>
 
         <div class="pct-pills">
@@ -721,9 +725,13 @@ function render() {
 function patchPlateLoaderSlider(pct) {
   state.activePct = pct;
   const ath = getAthlete();
+  const movement = MOVEMENT_MAP[state.selectedMovementId] || MOVEMENTS[0];
   const prKg = getMovementPR(state.logs, ath.id, state.selectedMovementId).weightKg;
-  const base1RmKg = state.sim1RmKg !== null ? state.sim1RmKg : (prKg || 60);
-  const plateInfo = calculatePlates(base1RmKg * (pct / 100), ath.barKg, state.unit);
+  const base1RmKg = state.sim1RmKg !== null ? state.sim1RmKg : (prKg || (movement.noBar ? 25 : 60));
+  const targetKg = base1RmKg * (pct / 100);
+  const plateInfo = movement.noBar
+    ? { barLabel: 'Dip Belt', loadedLabel: `+${formatWeight(targetKg, state.unit)} ${unitSuffix(state.unit)}`, plates: [] }
+    : calculatePlates(targetKg, ath.barKg, state.unit);
 
   const elLoaded = document.getElementById('pl-loaded');
   const elBadge = document.getElementById('pl-pct-badge');
@@ -739,10 +747,9 @@ function patchPlateLoaderSlider(pct) {
     elLogBtn.dataset.pct = String(pct);
   }
   if (elBar) {
-    elBar.innerHTML = `
-      ${renderBarbellSVG(plateInfo.plates)}
-      <div class="bar-caption mono">Bar ${plateInfo.barLabel} · Load per side: <strong style="color:#F8FAFC;">${formatPlateBreakdown(plateInfo.plates, state.unit)}</strong></div>
-    `;
+    elBar.innerHTML = movement.noBar
+      ? `<div class="bar-caption mono" style="padding:12px 0;">Dip Belt / Added Load: <strong style="color:#34D399;font-size:15px;">+${formatWeight(targetKg, state.unit)} ${unitSuffix(state.unit)}</strong> <span class="muted">(Bodyweight ${formatWeight(ath.bodyweightKg, state.unit, 0)} + ${formatWeight(targetKg, state.unit)} = ${formatWeight(ath.bodyweightKg + targetKg, state.unit)} ${unitSuffix(state.unit)} total)</span></div>`
+      : `${renderBarbellSVG(plateInfo.plates)}<div class="bar-caption mono">Bar ${plateInfo.barLabel} · Load per side: <strong style="color:#F8FAFC;">${formatPlateBreakdown(plateInfo.plates, state.unit)}</strong></div>`;
   }
 }
 
@@ -777,11 +784,18 @@ function updateModalPreview() {
   document.getElementById('mode-session-btn').className = state.modalMode === 'session' ? 'active active-carl' : '';
   document.getElementById('mode-pr-btn').className = state.modalMode === 'pr' ? 'active active-compare' : '';
 
-  const plateInfo = calculatePlates(wKg || ath.barKg, ath.barKg, state.unit);
-  document.getElementById('m-bar-preview').innerHTML = `
-    ${renderBarbellSVG(plateInfo.plates, 'bar-svg-sm')}
-    <div class="bar-caption mono">Bar ${plateInfo.barLabel} · <strong style="color:#F8FAFC;">${formatPlateBreakdown(plateInfo.plates, state.unit)}</strong></div>
-  `;
+  const mov = MOVEMENT_MAP[movId];
+  if (mov && mov.noBar) {
+    document.getElementById('m-bar-preview').innerHTML = `
+      <div class="bar-caption mono" style="padding:6px 0;">Added Belt Weight: <strong style="color:#34D399;">+${formatWeight(wKg, state.unit)} ${unitSuffix(state.unit)}</strong> (Total w/ BW: ${formatWeight(ath.bodyweightKg + wKg, state.unit)} ${unitSuffix(state.unit)})</div>
+    `;
+  } else {
+    const plateInfo = calculatePlates(wKg || ath.barKg, ath.barKg, state.unit);
+    document.getElementById('m-bar-preview').innerHTML = `
+      ${renderBarbellSVG(plateInfo.plates, 'bar-svg-sm')}
+      <div class="bar-caption mono">Bar ${plateInfo.barLabel} · <strong style="color:#F8FAFC;">${formatPlateBreakdown(plateInfo.plates, state.unit)}</strong></div>
+    `;
+  }
 }
 
 function syncModalWeightFromPct() {
@@ -1075,11 +1089,13 @@ document.addEventListener('click', async (e) => {
 
     case 'nudge-sim': {
       const ath = getAthlete();
+      const mov = MOVEMENT_MAP[state.selectedMovementId] || MOVEMENTS[0];
       const prKg = getMovementPR(state.logs, ath.id, state.selectedMovementId).weightKg;
-      const baseKg = state.sim1RmKg !== null ? state.sim1RmKg : (prKg || 60);
+      const baseKg = state.sim1RmKg !== null ? state.sim1RmKg : (prKg || (mov.noBar ? 25 : 60));
       const stepKg = fromDisplayNumber(Math.abs(Number(btn.dataset.delta)), state.unit);
       const sign = Number(btn.dataset.delta) < 0 ? -1 : 1;
-      state.sim1RmKg = Math.max(15, Math.round((baseKg + sign * stepKg) * 2) / 2);
+      const floorKg = mov.noBar ? 2.5 : 15;
+      state.sim1RmKg = Math.max(floorKg, Math.round((baseKg + sign * stepKg) * 2) / 2);
       render();
       break;
     }

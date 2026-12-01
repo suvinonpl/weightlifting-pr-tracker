@@ -27,18 +27,20 @@ export const MOVEMENTS = [
   { id: 'back_squat',       category: 'Squat',  name: 'Back Squat',       short: 'BS',    color: '#A371F7' },
   { id: 'overhead_squat',   category: 'Squat',  name: 'Overhead Squat',   short: 'OHS',   color: '#C084FC' },
 
-  // Push (4)
+  // Push (5)
   { id: 'strict_press',     category: 'Push',   name: 'Strict Press',     short: 'SP',    color: '#FBBF24' },
   { id: 'push_press',       category: 'Push',   name: 'Push Press',       short: 'PP',    color: '#F59E0B' },
   { id: 'push_jerk',        category: 'Push',   name: 'Push Jerk',        short: 'PJ',    color: '#FB923C' },
   { id: 'behind_neck_jerk', category: 'Push',   name: 'Behind Neck Jerk', short: 'BNJ',   color: '#FDBA74' },
+  { id: 'barbell_thruster', category: 'Push',   name: 'Barbell Thruster', short: 'THR',   color: '#FB7185' },
 
-  // Pull (5)
+  // Pull (6)
   { id: 'snatch_pull',      category: 'Pull',   name: 'Snatch Pull',      short: 'SNP',   color: '#38BDF8' },
   { id: 'clean_pull',       category: 'Pull',   name: 'Clean Pull',       short: 'CLNP',  color: '#0EA5E9' },
   { id: 'snatch_high_pull', category: 'Pull',   name: 'Snatch High Pull', short: 'SNHP',  color: '#22D3EE' },
   { id: 'clean_high_pull',  category: 'Pull',   name: 'Clean High Pull',  short: 'CLNHP', color: '#67E8F9' },
   { id: 'deadlift',         category: 'Pull',   name: 'Deadlift',         short: 'DL',    color: '#818CF8' },
+  { id: 'weighted_pull_up', category: 'Pull',   name: 'Weighted Pull-Up', short: 'WPU',   color: '#34D399', noBar: true },
 
   // Jerk (2)
   { id: 'split_jerk',       category: 'Jerk',   name: 'Split Jerk',       short: 'SJ',    color: '#FACC15' },
@@ -174,6 +176,7 @@ export function buildSampleLogs() {
     mk('demo-s25', 'suvinon', '2026-10-25', 'push_press',     92.5, 100, 1, 1, true,  'Vertical dip & drive'),
     mk('demo-s26', 'suvinon', '2026-11-02', 'push_jerk',      108,  100, 1, 1, true,  'Clean timing'),
     mk('demo-s27', 'suvinon', '2026-11-09', 'behind_neck_jerk',122, 100, 1, 1, true,  'Locked solid overhead'),
+    mk('demo-s37', 'suvinon', '2026-11-13', 'barbell_thruster',95,  100, 1, 1, true,  'Fast drive out of bottom'),
 
     mk('demo-s28', 'suvinon', '2026-11-16', 'snatch_pull',    108,  100, 1, 1, true,  'Full triple extension'),
     mk('demo-s29', 'suvinon', '2026-11-17', 'clean_pull',     140,  100, 1, 1, true,  'Controlled tempo'),
@@ -181,6 +184,7 @@ export function buildSampleLogs() {
     mk('demo-s31', 'suvinon', '2026-11-07', 'clean_high_pull',115,  100, 1, 1, true,  'Explosive hip drive'),
     mk('demo-s35', 'suvinon', '2026-08-22', 'deadlift',       170,  100, 1, 1, true,  'Solid conventional pull'),
     mk('demo-s36', 'suvinon', '2026-11-19', 'deadlift',       180,  100, 1, 1, true,  'Clean lockout PR'),
+    mk('demo-s38', 'suvinon', '2026-11-21', 'weighted_pull_up',35,  100, 1, 1, true,  'Strict chin over bar +35 kg'),
 
     mk('demo-s32', 'suvinon', '2026-09-12', 'split_jerk',     112,  100, 1, 1, true,  'Balanced footwork'),
     mk('demo-s33', 'suvinon', '2026-11-28', 'split_jerk',     120,  100, 1, 1, true,  'Snappy lockout PR'),
@@ -204,6 +208,8 @@ export function buildSampleLogs() {
     mk('demo-c15', 'carl',    '2026-11-03', 'power_jerk',     106,  100, 1, 1, true,  'Strong dip'),
     mk('demo-c16', 'carl',    '2026-10-28', 'push_press',     95,   100, 1, 1, true,  'Heavy press day'),
     mk('demo-c17', 'carl',    '2026-11-16', 'clean_pull',     145,  100, 1, 1, true,  'Strong pull'),
-    mk('demo-c18', 'carl',    '2026-11-20', 'deadlift',       185,  100, 1, 1, true,  'Strong off the floor')
+    mk('demo-c18', 'carl',    '2026-11-20', 'deadlift',       185,  100, 1, 1, true,  'Strong off the floor'),
+    mk('demo-c19', 'carl',    '2026-11-18', 'barbell_thruster',92.5,100, 1, 1, true,  'Smooth squat-to-press'),
+    mk('demo-c20', 'carl',    '2026-11-23', 'weighted_pull_up',32.5,100, 1, 1, true,  'Strict dip belt pull-up')
   ];
 }

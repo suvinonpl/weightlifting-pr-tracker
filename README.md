@@ -4,12 +4,12 @@ A mobile-first, offline-capable Olympic Weightlifting PR tracker PWA built for G
 
 ## Features
 
-- **22 Olympic Weightlifting Movements** organized into 6 categories:
+- **24 Olympic Weightlifting & Strength Movements** organized into 6 categories:
   - **Snatch**: Muscle Snatch, Power Snatch, Squat Snatch, Snatch Balance, Drop Snatch
   - **Clean**: Muscle Clean, Power Clean, Squat Clean
   - **Squat**: Front Squat, Back Squat, Overhead Squat
-  - **Push**: Strict Press, Push Press, Push Jerk, Behind Neck Jerk
-  - **Pull**: Snatch Pull, Clean Pull, Snatch High Pull, Clean High Pull, Deadlift
+  - **Push**: Strict Press, Push Press, Push Jerk, Behind Neck Jerk, Barbell Thruster
+  - **Pull**: Snatch Pull, Clean Pull, Snatch High Pull, Clean High Pull, Deadlift, Weighted Pull-Up
   - **Jerk**: Split Jerk, Power Jerk
 - **Two Athlete Profiles + Head-to-Head Compare**: Switch seamlessly between Suvinon, Carl, and a side-by-side VS Compare view.
 - **KG / LBS Toggle**: Converts PRs, charts, `% 1RM` tables, Estimated 1RM, and barbell plate weights (`20/15 kg` ↔ `45/35 lbs`).
