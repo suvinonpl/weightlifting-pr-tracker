@@ -1,4 +1,4 @@
-const CACHE_NAME = 'platform-matrix-v5';
+const CACHE_NAME = 'platform-matrix-v6';
 const ASSETS = [
   './',
   './index.html',

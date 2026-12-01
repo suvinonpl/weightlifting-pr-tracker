@@ -44,7 +44,7 @@ import {
   pullFromSheet,
   pushMutationToSheet,
   exportLogsAsCSV
-} from './sheets.js';
+} from './sheets.js?v=6';
 
 // =========================================================================
 // STATE

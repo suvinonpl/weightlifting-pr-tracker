@@ -1,9 +1,9 @@
 /**
- * Optional static default configuration.
- * Leave scriptUrl blank if you prefer configuring it via the in-app Sync Settings
- * (stored in localStorage and shareable with Carl via a 1-click invite link).
+ * Default Google Apps Script Web App sync configuration.
+ * Automatically connects any browser (Safari, Chrome, iOS Home Screen PWA)
+ * to the shared Suvinon & Carl Google Sheet without manual setup.
  */
 export const APP_CONFIG = {
-  scriptUrl: '',
+  scriptUrl: 'https://script.google.com/macros/s/AKfycby0pYGktxgXPvYn4LHtlClF3uY1QrQrVMAY30hi-vMISmAfy55hSVq-5gRXVOebXA9TEQ/exec',
   defaultPin: ''
 };

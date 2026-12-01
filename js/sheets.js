@@ -1,4 +1,4 @@
-import { APP_CONFIG } from './config.js';
+import { APP_CONFIG } from './config.js?v=6';
 import { DEFAULT_ATHLETES, MOVEMENT_MAP } from './movements.js';
 import { calcEpley1RM, LB_PER_KG } from './math.js';
 
@@ -100,7 +100,9 @@ export function consumeInviteHash() {
     const params = new URLSearchParams(hash.slice(1));
     const encoded = params.get('sync');
     if (!encoded) return null;
-    const b64 = encoded.replace(/-/g, '+').replace(/_/g, '/');
+    const rawB64 = encoded.replace(/-/g, '+').replace(/_/g, '/');
+    const pad = rawB64.length % 4;
+    const b64 = pad ? rawB64 + '='.repeat(4 - pad) : rawB64;
     const json = decodeURIComponent(escape(atob(b64)));
     const payload = JSON.parse(json);
     if (payload.scriptUrl) {
