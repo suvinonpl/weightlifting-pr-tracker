@@ -108,7 +108,7 @@ function renderHeader() {
 
   const subEl = document.getElementById('header-sub');
   if (isCompare) {
-    subEl.textContent = `${state.athletes[0].name} vs ${state.athletes[1].name} · 21 Weightlifting Movements`;
+    subEl.textContent = `${state.athletes[0].name} vs ${state.athletes[1].name} · ${MOVEMENTS.length} Weightlifting Movements`;
   } else {
     subEl.textContent = `${ath.name} · BW ${formatWeight(ath.bodyweightKg, state.unit, 0)} ${unitSuffix(state.unit)} · Est. Sinclair ${sinclair}`;
   }
@@ -197,7 +197,7 @@ function renderOverviewTab(athlete) {
   const leftCol = `
     <section class="card stack" style="gap:10px;">
       <div style="display:flex;justify-content:space-between;align-items:center;">
-        <h3 class="card-title">Movements (${visibleMovements.length}/21)</h3>
+        <h3 class="card-title">Movements (${visibleMovements.length}/${MOVEMENTS.length})</h3>
         <span class="small muted">${esc(athlete.name)}</span>
       </div>
 
@@ -609,7 +609,7 @@ function renderCompareView() {
 
       <div class="card">
         <div class="card-head">
-          <h3 class="card-title">All 21 Movements — Head-to-Head PR Board</h3>
+          <h3 class="card-title">All ${MOVEMENTS.length} Movements — Head-to-Head PR Board</h3>
           <span class="small muted">Units: ${unitSuffix(state.unit).toUpperCase()}</span>
         </div>
         <div class="table-wrap">

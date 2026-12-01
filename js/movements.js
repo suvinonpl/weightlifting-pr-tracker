@@ -33,11 +33,12 @@ export const MOVEMENTS = [
   { id: 'push_jerk',        category: 'Push',   name: 'Push Jerk',        short: 'PJ',    color: '#FB923C' },
   { id: 'behind_neck_jerk', category: 'Push',   name: 'Behind Neck Jerk', short: 'BNJ',   color: '#FDBA74' },
 
-  // Pull (4)
+  // Pull (5)
   { id: 'snatch_pull',      category: 'Pull',   name: 'Snatch Pull',      short: 'SNP',   color: '#38BDF8' },
   { id: 'clean_pull',       category: 'Pull',   name: 'Clean Pull',       short: 'CLNP',  color: '#0EA5E9' },
   { id: 'snatch_high_pull', category: 'Pull',   name: 'Snatch High Pull', short: 'SNHP',  color: '#22D3EE' },
   { id: 'clean_high_pull',  category: 'Pull',   name: 'Clean High Pull',  short: 'CLNHP', color: '#67E8F9' },
+  { id: 'deadlift',         category: 'Pull',   name: 'Deadlift',         short: 'DL',    color: '#818CF8' },
 
   // Jerk (2)
   { id: 'split_jerk',       category: 'Jerk',   name: 'Split Jerk',       short: 'SJ',    color: '#FACC15' },
@@ -178,6 +179,8 @@ export function buildSampleLogs() {
     mk('demo-s29', 'suvinon', '2026-11-17', 'clean_pull',     140,  100, 1, 1, true,  'Controlled tempo'),
     mk('demo-s30', 'suvinon', '2026-11-04', 'snatch_high_pull',92,  100, 1, 1, true,  'Elbows high & outside'),
     mk('demo-s31', 'suvinon', '2026-11-07', 'clean_high_pull',115,  100, 1, 1, true,  'Explosive hip drive'),
+    mk('demo-s35', 'suvinon', '2026-08-22', 'deadlift',       170,  100, 1, 1, true,  'Solid conventional pull'),
+    mk('demo-s36', 'suvinon', '2026-11-19', 'deadlift',       180,  100, 1, 1, true,  'Clean lockout PR'),
 
     mk('demo-s32', 'suvinon', '2026-09-12', 'split_jerk',     112,  100, 1, 1, true,  'Balanced footwork'),
     mk('demo-s33', 'suvinon', '2026-11-28', 'split_jerk',     120,  100, 1, 1, true,  'Snappy lockout PR'),
@@ -200,6 +203,7 @@ export function buildSampleLogs() {
     mk('demo-c14', 'carl',    '2026-11-25', 'split_jerk',     116,  100, 1, 1, true,  'Clean split recovery'),
     mk('demo-c15', 'carl',    '2026-11-03', 'power_jerk',     106,  100, 1, 1, true,  'Strong dip'),
     mk('demo-c16', 'carl',    '2026-10-28', 'push_press',     95,   100, 1, 1, true,  'Heavy press day'),
-    mk('demo-c17', 'carl',    '2026-11-16', 'clean_pull',     145,  100, 1, 1, true,  'Strong pull')
+    mk('demo-c17', 'carl',    '2026-11-16', 'clean_pull',     145,  100, 1, 1, true,  'Strong pull'),
+    mk('demo-c18', 'carl',    '2026-11-20', 'deadlift',       185,  100, 1, 1, true,  'Strong off the floor')
   ];
 }
