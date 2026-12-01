@@ -641,20 +641,20 @@ function renderCompareView() {
 function render() {
   renderHeader();
   const root = document.getElementById('app-root');
-  const demoBanner = state.isDemo && !state.syncCfg.scriptUrl
+  const statusBanner = !state.syncCfg.scriptUrl
     ? `
       <div class="demo-banner">
-        <span>Showing sample PR data for Suvinon &amp; Carl. Connect your Google Sheet to sync live data or clear samples to start fresh.</span>
+        <span>${state.isDemo ? 'Sample data loaded (local browser only).' : 'Local Mode — Not connected to Google Sheet yet. Entries are stored only on this browser until you connect.'}</span>
         <div style="display:flex;gap:8px;">
           <button type="button" class="btn btn-green btn-sm" data-action="open-sync">Connect Google Sheet</button>
-          <button type="button" class="btn btn-subtle btn-sm" data-action="clear-local">Start Empty</button>
+          ${state.isDemo ? `<button type="button" class="btn btn-subtle btn-sm" data-action="clear-local">Clear Sample</button>` : ''}
         </div>
       </div>
     `
     : '';
 
   if (state.activeAthleteId === 'compare') {
-    root.innerHTML = `${demoBanner}${renderCompareView()}`;
+    root.innerHTML = `${statusBanner}${renderCompareView()}`;
     return;
   }
 
@@ -716,7 +716,7 @@ function render() {
   else if (state.activeTab === 'timeline') tabContent = renderTimelineTab(ath);
   else tabContent = renderAnalyticsTab(ath);
 
-  root.innerHTML = `${demoBanner}${kpiStrip}${navRow}${tabContent}`;
+  root.innerHTML = `${statusBanner}${kpiStrip}${navRow}${tabContent}`;
 }
 
 // =========================================================================

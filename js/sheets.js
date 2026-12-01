@@ -1,5 +1,5 @@
 import { APP_CONFIG } from './config.js';
-import { DEFAULT_ATHLETES, MOVEMENT_MAP, buildSampleLogs } from './movements.js';
+import { DEFAULT_ATHLETES, MOVEMENT_MAP } from './movements.js';
 import { calcEpley1RM, LB_PER_KG } from './math.js';
 
 const STORAGE_KEYS = {
@@ -65,15 +65,21 @@ export function loadLocalLogs() {
   try {
     const raw = localStorage.getItem(STORAGE_KEYS.LOGS);
     if (raw === null) {
-      // First-time local visit before Google Sheets sync: seed demo data so charts are alive immediately
-      const demo = buildSampleLogs();
-      localStorage.setItem(STORAGE_KEYS.LOGS, JSON.stringify(demo));
-      localStorage.setItem(STORAGE_KEYS.DEMO_FLAG, 'true');
-      return { logs: demo, isDemo: true };
+      return { logs: [], isDemo: false };
     }
     const parsed = JSON.parse(raw);
-    const isDemo = localStorage.getItem(STORAGE_KEYS.DEMO_FLAG) === 'true';
-    return { logs: Array.isArray(parsed) ? parsed : [], isDemo };
+    const demoFlag = localStorage.getItem(STORAGE_KEYS.DEMO_FLAG);
+    const list = Array.isArray(parsed) ? parsed : [];
+    // Clean up any legacy auto-seeded demo-* rows while preserving real user entries
+    if (demoFlag !== 'explicit') {
+      const cleaned = list.filter((l) => !String(l.id || '').startsWith('demo-'));
+      if (cleaned.length !== list.length || demoFlag === 'true') {
+        localStorage.setItem(STORAGE_KEYS.LOGS, JSON.stringify(cleaned));
+        localStorage.setItem(STORAGE_KEYS.DEMO_FLAG, 'false');
+      }
+      return { logs: cleaned, isDemo: false };
+    }
+    return { logs: list, isDemo: true };
   } catch {
     return { logs: [], isDemo: false };
   }
@@ -81,7 +87,7 @@ export function loadLocalLogs() {
 
 export function saveLocalLogs(logs, isDemo = false) {
   localStorage.setItem(STORAGE_KEYS.LOGS, JSON.stringify(logs));
-  localStorage.setItem(STORAGE_KEYS.DEMO_FLAG, isDemo ? 'true' : 'false');
+  localStorage.setItem(STORAGE_KEYS.DEMO_FLAG, isDemo ? 'explicit' : 'false');
 }
 
 /**
